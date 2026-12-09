@@ -14,6 +14,7 @@ export default class QuickStart extends Component{
                     <thead>
                     <tr style={{background:'#fdfdfd',textAlign:"left",verticalAlign:'middle',fontSize:'18px',color:'#7b7a7a'}}><td colSpan="3">URULE PRO版与开源版主要功能比较</td></tr>
                     </thead>
+                    {/* 本表需与 README.md 中“URULE PRO版与开源版主要功能比较”保持一致：开源版新支持的功能同步改成对勾 */}
                     <tbody>
                     <tr style={{fontSize:'14pt',background:'#98908d',color:'#fff'}}>
                         <td style={{width:'200px'}}>特性</td>
@@ -48,7 +49,7 @@ export default class QuickStart extends Component{
                     <tr>
                         <td>交叉决策表</td>
                         <td><i className="glyphicon glyphicon-ok" style={{fontSize:'20px',color:'green'}}></i></td>
-                        <td><i className="glyphicon glyphicon-remove" style={{fontSize:'20px',color:'red'}}></i></td>
+                        <td><i className="glyphicon glyphicon-ok" style={{fontSize:'20px',color:'green'}}></i></td>
                     </tr>
                     <tr>
                         <td>复杂评分卡</td>
@@ -56,14 +57,19 @@ export default class QuickStart extends Component{
                         <td><i className="glyphicon glyphicon-remove" style={{fontSize:'20px',color:'red'}}></i></td>
                     </tr>
                     <tr>
-                        <td>文件名、项目名重构</td>
+                        <td>文件名重构</td>
+                        <td><i className="glyphicon glyphicon-ok" style={{fontSize:'20px',color:'green'}}></i></td>
+                        <td><i className="glyphicon glyphicon-ok" style={{fontSize:'20px',color:'green'}}></i></td>
+                    </tr>
+                    <tr>
+                        <td>项目名重构</td>
                         <td><i className="glyphicon glyphicon-ok" style={{fontSize:'20px',color:'green'}}></i></td>
                         <td><i className="glyphicon glyphicon-remove" style={{fontSize:'20px',color:'red'}}></i></td>
                     </tr>
                     <tr>
                         <td>参数名、变量常量名重构</td>
                         <td><i className="glyphicon glyphicon-ok" style={{fontSize:'20px',color:'green'}}></i></td>
-                        <td><i className="glyphicon glyphicon-remove" style={{fontSize:'20px',color:'red'}}></i></td>
+                        <td><i className="glyphicon glyphicon-ok" style={{fontSize:'20px',color:'green'}}></i></td>
                     </tr>
                     <tr>
                         <td>Excel决策表导入</td>
@@ -88,7 +94,7 @@ export default class QuickStart extends Component{
                     <tr>
                         <td>知识包优化与压缩的支持</td>
                         <td><i className="glyphicon glyphicon-ok" style={{fontSize:'20px',color:'green'}}></i></td>
-                        <td><i className="glyphicon glyphicon-remove" style={{fontSize:'20px',color:'red'}}></i></td>
+                        <td><i className="glyphicon glyphicon-ok" style={{fontSize:'20px',color:'green'}}></i></td>
                     </tr>
                     <tr>
                         <td>客户端服务器模式下大知识包的推拉支持</td>
