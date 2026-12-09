@@ -1,7 +1,7 @@
 /**
  * Created by jacky on 2016/6/20.
  */
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 import ReactDOM from 'react-dom';
 import Grid from '../../../components/grid/component/Grid.jsx';
 import CommonDialog from './CommonDialog.jsx';

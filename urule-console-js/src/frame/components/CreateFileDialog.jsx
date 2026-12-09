@@ -1,7 +1,7 @@
 /**
  * Created by jacky on 2016/6/7.
  */
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 import ReactDOM from 'react-dom';
 import Dialog from '../../components/dialog/component/Dialog.jsx';
 import * as componentEvent from '../../components/componentEvent.js';

@@ -8,7 +8,7 @@ import './scorecard.css';
 import '../editor/context.standalone.css';
 import '../editor/urule/ruleset.css';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import {createRoot} from 'react-dom/client';
 import '../Remark.js';
 import '../editor/common/jquery.utils.js';
 import '../editor/common/URule.js';
@@ -179,9 +179,8 @@ $(document).ready(function (e) {
     saveVersionButton.click(function () {
         save(true);
     });
-    ReactDOM.render(
-        <KnowledgeTreeDialog/>,
-        document.getElementById("dialogContainer")
+    createRoot(document.getElementById("dialogContainer")).render(
+        <KnowledgeTreeDialog/>
     );
     $.ajax({
         url:window._server+"/common/loadXml",

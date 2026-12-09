@@ -2,8 +2,7 @@
  * Created by jacky on 2016/6/19.
  */
 import '../../../css/iconfont.css';
-import React,{Component,PropTypes} from 'react';
-import ReactDOM from 'react-dom';
+import React,{Component} from 'react';
 import CommonDialog from './CommonDialog.jsx';
 import CommonTree from '../../tree/component/CommonTree.jsx';
 import * as action from '../../componentAction.js';

@@ -17,7 +17,7 @@ import DecisionTool from './DecisionTool.js';
 import ForkTool from './ForkTool.js';
 import JoinTool from './JoinTool.js';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import {createRoot} from 'react-dom/client';
 import {MsgBox,Event} from 'flowdesigner';
 import KnowledgeTreeDialog from '../components/dialog/component/KnowledgeTreeDialog.jsx';
 import * as event from '../components/componentEvent.js';
@@ -83,11 +83,10 @@ $(document).ready(function(){
 
     const container=$('#'+containerId);
     container.append('<div id="__dialog_container"></div>');
-    ReactDOM.render(
+    createRoot(document.getElementById('__dialog_container')).render(
         <div>
             <KnowledgeTreeDialog/>
-        </div>,
-        document.getElementById('__dialog_container')
+        </div>
     );
     $.ajax({
         url:window._server+'/ruleflowdesigner/loadFlowDefinition',

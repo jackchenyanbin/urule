@@ -1,7 +1,7 @@
 /**
  * Created by Jacky.gao on 2016/8/10.
  */
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 export default class QuickStart extends Component{
     render(){
         return (

@@ -4,7 +4,7 @@
 import '../css/tree.css';
 import '../../../css/iconfont.css';
 import TreeItem from './TreeItem.jsx';
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 
 export default class CommonTree extends Component{
     render(){

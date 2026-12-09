@@ -1,7 +1,7 @@
 /**
  * Created by Jacky.gao on 2016/6/3.
  */
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 import Grid from '../../components/grid/component/Grid.jsx';
 import * as action from '../action.js';
 import * as refEvent from '../../reference/event.js';

@@ -27,12 +27,11 @@ import './ScriptDecisionTable.js';
 
 import KnowledgeTreeDialog from '../../components/dialog/component/KnowledgeTreeDialog.jsx';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import {createRoot} from 'react-dom/client';
 
 $(document).ready(function () {
-    ReactDOM.render(
-        <KnowledgeTreeDialog/>,
-        document.getElementById('dialogContainer')
+    createRoot(document.getElementById('dialogContainer')).render(
+        <KnowledgeTreeDialog/>
     );
     new URule.DecisionTable('container');
 });

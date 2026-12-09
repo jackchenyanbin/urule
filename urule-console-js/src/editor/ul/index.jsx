@@ -7,7 +7,7 @@ import '../../../node_modules/codemirror/addon/hint/show-hint.css';
 import '../../../node_modules/codemirror/addon/lint/lint.css';
 import './ul.css';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import {createRoot} from 'react-dom/client';
 import {MsgBox} from 'flowdesigner';
 import CodeMirror from 'codemirror';
 import '../../../node_modules/codemirror/addon/mode/simple.js';
@@ -21,9 +21,8 @@ import {getParameter,ajaxSave} from '../../Utils.js';
 import * as event from '../../components/componentEvent.js';
 
 $(document).ready(function () {
-    ReactDOM.render(
-        <KnowledgeTreeDialog/>,
-        document.getElementById('dialogContainer')
+    createRoot(document.getElementById('dialogContainer')).render(
+        <KnowledgeTreeDialog/>
     );
 
     CodeMirror.commands.autocomplete = function(cm) {

@@ -51,15 +51,14 @@ import './LoopRule.js';
 
 import KnowledgeTreeDialog from '../../components/dialog/component/KnowledgeTreeDialog.jsx';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import {createRoot} from 'react-dom/client';
 
 $(document).ready(function () {
     const container=$('#container');
     container.urule();
     const dialogContainer=$('<div>');
     container.append(dialogContainer);
-    ReactDOM.render(
-        <KnowledgeTreeDialog/>,
-        dialogContainer[0]
+    createRoot(dialogContainer[0]).render(
+        <KnowledgeTreeDialog/>
     );
 });

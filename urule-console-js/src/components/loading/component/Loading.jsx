@@ -3,7 +3,7 @@
  */
 import '../css/loading.css';
 import * as event from '../../componentEvent.js';
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 export default class Loading extends Component{
     constructor(){
         super();

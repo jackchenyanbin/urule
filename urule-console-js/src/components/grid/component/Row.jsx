@@ -2,7 +2,7 @@
  * Created by Jacky.gao on 2016/6/3.
  */
 import '../css/grid.css';
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 import ReactDOM from 'react-dom';
 import Cell from './Cell.jsx';
 import {uniqueID} from '../../componentAction.js';

@@ -3,7 +3,7 @@
  */
 import '../css/jquery.splitter.css';
 import {} from './jquery-splitter.js';
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 import ReactDOM from 'react-dom';
 
 export default class Splitter extends Component{

@@ -1,6 +1,6 @@
 /**
  * Created by Jacky.Gao on 2018-04-23.
- * Base on Webpack4
+ * Base on Webpack5
  */
 const path=require('path');
 module.exports={
@@ -17,7 +17,6 @@ module.exports={
         decisionTableEditor:'./src/editor/decisiontable/index.jsx',
         scriptDecisionTableEditor:'./src/editor/scriptdecisiontable/index.jsx',
         decisionTreeEditor:'./src/editor/decisiontree/index.jsx',
-        clientConfigEditor:'./src/client/index.jsx',
         ulEditor:'./src/editor/ul/index.jsx',
         scoreCardTable:'./src/scorecard/index.jsx',
         permissionConfigEditor:'./src/permission/index.jsx'
@@ -34,7 +33,8 @@ module.exports={
                 loader: "babel-loader",
                 options:{
                     "presets": [
-                        "react","env"
+                        "@babel/preset-react",
+                        "@babel/preset-env"
                     ]
                 }
             },
@@ -44,14 +44,7 @@ module.exports={
             },
             {
                 test: /\.(eot|woff|woff2|ttf|svg|png|jpg)$/,
-                use: [
-                    {
-                        loader: 'url-loader',
-                        options: {
-                            limit: 10000000
-                        }
-                    }
-                ]
+                type: 'asset/inline'
             }
         ]
     }

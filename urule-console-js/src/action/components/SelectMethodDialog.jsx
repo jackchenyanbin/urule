@@ -1,7 +1,7 @@
 /**
  * Created by jacky on 2016/6/16.
  */
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 import ReactDOM from 'react-dom';
 import {connect} from 'react-redux';
 import CommonDialog from '../../components/dialog/component/CommonDialog.jsx';

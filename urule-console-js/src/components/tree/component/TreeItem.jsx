@@ -1,7 +1,7 @@
 /**
  * Created by Jacky.gao on 2016/5/23.
  */
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 import ReactDOM from 'react-dom';
 import TreeParentItem from './TreeParentItem.jsx';
 import Menu from '../../menu/component/Menu.jsx';

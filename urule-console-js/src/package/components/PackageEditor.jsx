@@ -1,7 +1,7 @@
 /**
  * Created by jacky on 2016/6/17.
  */
-import React,{Component,PropTypes} from 'react';
+import React,{Component} from 'react';
 import {connect} from 'react-redux';
 import Grid from '../../components/grid/component/Grid.jsx';
 import Splitter from '../../components/splitter/component/Splitter.jsx';

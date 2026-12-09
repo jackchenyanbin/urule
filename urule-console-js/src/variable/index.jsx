@@ -5,9 +5,9 @@ import '../../node_modules/bootstrap/dist/css/bootstrap.css';
 import '../css/iconfont.css';
 
 import React from 'react';
-import ReactDOM from 'react-dom';
-import {createStore,applyMiddleware} from 'redux';
-import thunk from 'redux-thunk';
+import {createRoot} from 'react-dom/client';
+import {legacy_createStore as createStore,applyMiddleware} from 'redux';
+import {thunk} from 'redux-thunk';
 import {Provider} from 'react-redux';
 import reducer from './reducer.js';
 import * as action from './action.js';
@@ -22,13 +22,12 @@ $(document).ready(function () {
     }
     store.dispatch(action.loadMasterData(file));
 
-    ReactDOM.render(
+    createRoot(document.getElementById("container")).render(
         <div>
             <Provider store={store}>
                 <VariableEditor file={file}/>
             </Provider>
-        </div>,
-        document.getElementById("container")
+        </div>
     );
 });
 function _getParameter(name) {

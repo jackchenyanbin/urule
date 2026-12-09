@@ -7,12 +7,12 @@ import '../../node_modules/codemirror/lib/codemirror.css';
 import '../../node_modules/bootstrapvalidator/dist/css/bootstrapValidator.css';
 import '../bootstrap-contextmenu.js';
 import React from 'react';
-import ReactDOM,{} from 'react-dom';
-import {createStore,applyMiddleware} from 'redux';
+import {createRoot} from 'react-dom/client';
+import {legacy_createStore as createStore,applyMiddleware} from 'redux';
 import {Provider} from 'react-redux';
 import * as ACTIONS from './action.js';
 import reducer from './reducer.js';
-import thunk from 'redux-thunk';
+import {thunk} from 'redux-thunk';
 import Tree from '../components/tree/component/Tree.jsx';
 import Splitter from '../components/splitter/component/Splitter.jsx';
 import FrameTab from '../components/frametab/component/FrameTab.jsx';
@@ -80,7 +80,7 @@ $(document).ready(function () {
         window.searchFileName=searchFileName;
         store.dispatch(ACTIONS.loadData(window._classify,window._projectName,window._types,window.searchFileName));
     }
-    ReactDOM.render(
+    createRoot(document.getElementById("container")).render(
         <div >
             <Loading show={true}/>
             <Provider store={store}>
@@ -240,8 +240,7 @@ $(document).ready(function () {
                     </div>
                 </Splitter>
             </Provider>
-        </div>,
-        document.getElementById("container")
+        </div>
     );
 
     event.eventEmitter.on(event.EXPAND_TREE_NODE,(nodeData)=>{
