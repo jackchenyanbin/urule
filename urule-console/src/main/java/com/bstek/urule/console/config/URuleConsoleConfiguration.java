@@ -195,9 +195,12 @@ public class URuleConsoleConfiguration {
 
 	@Bean(name = "urule.loadKnowledgeServletHandler")
 	public LoadKnowledgeServletHandler loadKnowledgeServletHandler(
-			@Qualifier("urule.knowledgePackageService") KnowledgePackageService knowledgePackageService) {
+			@Qualifier("urule.knowledgePackageService") KnowledgePackageService knowledgePackageService,
+			Environment environment) {
 		LoadKnowledgeServletHandler handler = new LoadKnowledgeServletHandler();
 		handler.setKnowledgePackageService(knowledgePackageService);
+		//知识包响应 gzip 开关，application.properties 可覆盖 jar 内默认值
+		handler.setCompressKnowledgePackage(environment.getProperty("urule.knowledge.compress", Boolean.class, Boolean.TRUE));
 		return handler;
 	}
 

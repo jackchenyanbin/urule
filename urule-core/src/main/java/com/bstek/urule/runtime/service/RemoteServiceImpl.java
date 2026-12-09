@@ -24,6 +24,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Map;
 import java.util.logging.Logger;
+import java.util.zip.GZIPInputStream;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -78,6 +79,8 @@ public class RemoteServiceImpl implements RemoteService{
 			connection.setRequestMethod("POST");
 			connection.setRequestProperty("Accept-Charset", "utf-8");
 			connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+			//显式声明支持 gzip：控制台服务端只有在看到该头时才会压缩知识包
+			connection.setRequestProperty("Accept-Encoding", "gzip");
 			connection.setRequestProperty("Content-Length", String.valueOf(content.length()));
 			connection.setUseCaches(false);
 			connection.setDoOutput(true);
@@ -89,6 +92,11 @@ public class RemoteServiceImpl implements RemoteService{
                 throw new RuleException("Server request was failed, Response message : " + connection.getResponseMessage());
             }
 			inputStream=connection.getInputStream();
+			//我们是自己设置 Accept-Encoding 的，JDK 不会帮忙解压，必须根据响应头手动包一层，
+			//否则 JSON 解析读到的是压缩字节。服务端未按 gzip 返回时（头为空）则保持原样读取。
+			if("gzip".equalsIgnoreCase(connection.getContentEncoding())){
+				inputStream=new GZIPInputStream(inputStream);
+			}
 			inputStreamReader=new InputStreamReader(inputStream,"utf-8");
 			bufferedReader=new BufferedReader(inputStreamReader);
 			String line=null;

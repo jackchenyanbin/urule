@@ -37,6 +37,11 @@ import com.bstek.urule.runtime.service.KnowledgePackageService;
  */
 public class LoadKnowledgeServletHandler  extends RenderPageServletHandler{
 	private KnowledgePackageService knowledgePackageService;
+	/**
+	 * 是否允许对知识包响应做 gzip 压缩。实际是否压缩还要看客户端 Accept-Encoding，
+	 * 由 urule.knowledge.compress 配置项控制，默认开启。
+	 */
+	private boolean compressKnowledgePackage=true;
 	@Override
 	public void execute(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		String packageId=req.getParameter("packageId");
@@ -65,11 +70,19 @@ public class LoadKnowledgeServletHandler  extends RenderPageServletHandler{
 			long remoteTimestamp=Long.valueOf(timestamp);
 			long localTimestamp=knowledgePackage.getTimestamp();
 			if(localTimestamp>remoteTimestamp){
-				writeObjectToJson(resp, new KnowledgePackageWrapper(knowledgePackage));
+				writeKnowledgePackage(resp,new KnowledgePackageWrapper(knowledgePackage),req);
 			}
 		}else{
-			writeObjectToJson(resp, new KnowledgePackageWrapper(knowledgePackage));
+			writeKnowledgePackage(resp,new KnowledgePackageWrapper(knowledgePackage),req);
 		}
+	}
+	/**
+	 * 写出知识包，服务端开关与客户端能力同时满足时才走 gzip 链路。
+	 * 知识包 JSON 里大量是重复的规则节点结构，压缩比很高，服务端模式下可显著降低拉包带宽。
+	 */
+	private void writeKnowledgePackage(HttpServletResponse resp,KnowledgePackageWrapper wrapper,HttpServletRequest req) throws ServletException, IOException{
+		boolean compress=compressKnowledgePackage && acceptGzip(req);
+		writeObjectToJson(resp,wrapper,compress);
 	}
 	@Override
 	public String url() {
@@ -77,5 +90,8 @@ public class LoadKnowledgeServletHandler  extends RenderPageServletHandler{
 	}
 	public void setKnowledgePackageService(KnowledgePackageService knowledgePackageService) {
 		this.knowledgePackageService = knowledgePackageService;
+	}
+	public void setCompressKnowledgePackage(boolean compressKnowledgePackage) {
+		this.compressKnowledgePackage = compressKnowledgePackage;
 	}
 }
