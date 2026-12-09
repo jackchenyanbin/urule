@@ -21,11 +21,11 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.apache.commons.lang.StringUtils;
-import org.codehaus.jackson.JsonNode;
-import org.codehaus.jackson.JsonParser;
-import org.codehaus.jackson.map.JsonDeserializer;
-import org.codehaus.jackson.map.ObjectMapper;
+import org.apache.commons.lang3.StringUtils;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import com.bstek.urule.Configure;
 import com.bstek.urule.RuleException;
@@ -152,7 +152,7 @@ public abstract class AbstractJsonDeserializer<T> extends JsonDeserializer<T> {
 		try{
 			JsonNode knowledgePackageWrapperNode=ruleNode.get("knowledgePackageWrapper");
 			ObjectMapper mapper = (ObjectMapper)jsonParser.getCodec();
-			KnowledgePackageWrapper wrapper=mapper.readValue(knowledgePackageWrapperNode, KnowledgePackageWrapper.class);
+			KnowledgePackageWrapper wrapper=mapper.treeToValue(knowledgePackageWrapperNode, KnowledgePackageWrapper.class);
 			wrapper.buildDeserialize();
 			rule.setKnowledgePackageWrapper(wrapper);			
 		}catch(Exception ex){

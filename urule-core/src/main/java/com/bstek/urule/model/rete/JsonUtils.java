@@ -20,8 +20,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.codehaus.jackson.JsonNode;
-import org.codehaus.jackson.map.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import com.bstek.urule.Configure;
 import com.bstek.urule.RuleException;
@@ -117,7 +117,7 @@ public class JsonUtils {
 	public static KnowledgePackageWrapper parseKnowledgePackageWrapper(String content){
 		try{			
 			ObjectMapper mapper=new ObjectMapper();
-			mapper.getDeserializationConfig().withDateFormat(new SimpleDateFormat(Configure.getDateFormat()));
+			mapper.setDateFormat(new SimpleDateFormat(Configure.getDateFormat()));
 			KnowledgePackageWrapper wrapper=mapper.readValue(content, KnowledgePackageWrapper.class);
 			wrapper.buildDeserialize();
 			return wrapper;

@@ -19,12 +19,12 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.codehaus.jackson.map.ObjectMapper;
-import org.codehaus.jackson.map.SerializationConfig;
-import org.codehaus.jackson.map.annotate.JsonSerialize.Inclusion;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 
 import com.bstek.urule.Configure;
 
@@ -38,8 +38,8 @@ public abstract class WriteJsonServletHandler extends BaseServletHandler{
 		resp.setContentType("text/json");
 		resp.setCharacterEncoding("UTF-8");
 		ObjectMapper mapper=new ObjectMapper();
-		mapper.setSerializationInclusion(Inclusion.NON_NULL);
-		mapper.configure(SerializationConfig.Feature.WRITE_DATES_AS_TIMESTAMPS,false);
+		mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+		mapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS,false);
 		mapper.setDateFormat(new SimpleDateFormat(Configure.getDateFormat()));
 		OutputStream out = resp.getOutputStream();
 		try {

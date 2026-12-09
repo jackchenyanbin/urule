@@ -20,12 +20,12 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.codehaus.jackson.JsonNode;
-import org.codehaus.jackson.JsonParser;
-import org.codehaus.jackson.JsonProcessingException;
-import org.codehaus.jackson.map.DeserializationContext;
-import org.codehaus.jackson.map.JsonDeserializer;
-import org.codehaus.jackson.map.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import com.bstek.urule.runtime.KnowledgePackageWrapper;
 
@@ -39,7 +39,7 @@ public class FlowNodeJsonDeserializer extends JsonDeserializer<List<FlowNode>> {
 		ObjectMapper mapper = (ObjectMapper)jsonParser.getCodec();
         JsonNode jsonNode = mapper.readTree(jsonParser);
         List<FlowNode> flowNodes=new ArrayList<FlowNode>();
-        Iterator<JsonNode> childrenNodesIter=jsonNode.getElements();
+        Iterator<JsonNode> childrenNodesIter=jsonNode.elements();
         while(childrenNodesIter.hasNext()){
         	JsonNode childNode=childrenNodesIter.next();
         	JsonNode type=childNode.get("type");
@@ -47,13 +47,13 @@ public class FlowNodeJsonDeserializer extends JsonDeserializer<List<FlowNode>> {
         		continue;
         	}
         	FlowNode node=null;
-        	FlowNodeType nodeType=FlowNodeType.valueOf(type.getTextValue());
+        	FlowNodeType nodeType=FlowNodeType.valueOf(type.textValue());
         	switch(nodeType){
         	case Action:
         		ActionNode actionNode=new ActionNode();
         		JsonNode actionBeanNode=childNode.get("actionBean");
         		if(actionBeanNode!=null){
-        			actionNode.setActionBean(actionBeanNode.getTextValue());
+        			actionNode.setActionBean(actionBeanNode.textValue());
         		}
         		node=actionNode;
         		break;
@@ -61,25 +61,25 @@ public class FlowNodeJsonDeserializer extends JsonDeserializer<List<FlowNode>> {
         		ScriptNode scriptNode=new ScriptNode();
         		JsonNode sn=childNode.get("script");
         		if(sn!=null){
-        			scriptNode.setScript(sn.getTextValue());
+        			scriptNode.setScript(sn.textValue());
         		}
         		node=scriptNode;
         		break;
         	case Decision:
         		DecisionNode decisionNode=new DecisionNode();
-        		DecisionType decisionType=DecisionType.valueOf(childNode.get("decisionType").getTextValue());
+        		DecisionType decisionType=DecisionType.valueOf(childNode.get("decisionType").textValue());
         		decisionNode.setDecisionType(decisionType);
         		JsonNode itemsNode=childNode.get("items");
-        		Iterator<JsonNode> iter=itemsNode.getElements();
+        		Iterator<JsonNode> iter=itemsNode.elements();
         		List<DecisionItem> items=new ArrayList<DecisionItem>();
         		while(iter.hasNext()){
         			JsonNode itemNode=iter.next();
         			DecisionItem item=new DecisionItem();
-        			item.setTo(itemNode.get("to").getTextValue());
+        			item.setTo(itemNode.get("to").textValue());
         			if(decisionType.equals(DecisionType.Criteria)){
-        				item.setScript(itemNode.get("script").getTextValue());        				
+        				item.setScript(itemNode.get("script").textValue());        				
         			}else{
-        				item.setPercent(itemNode.get("percent").getIntValue());
+        				item.setPercent(itemNode.get("percent").asInt());
         			}
         			items.add(item);
         		}
@@ -97,18 +97,18 @@ public class FlowNodeJsonDeserializer extends JsonDeserializer<List<FlowNode>> {
         		break;
         	case Rule:
         		RuleNode ruleNode=new RuleNode();
-        		ruleNode.setFile(childNode.get("file").getTextValue());
+        		ruleNode.setFile(childNode.get("file").textValue());
         		JsonNode versionNode=childNode.get("version");
         		if(versionNode!=null){
-        			ruleNode.setVersion(versionNode.getTextValue());
+        			ruleNode.setVersion(versionNode.textValue());
         		}
         		node=ruleNode;
         		break;
         	case RulePackage:
         		RulePackageNode packageNode=new RulePackageNode();
-        		packageNode.setPackageId(childNode.get("packageId").getTextValue());
+        		packageNode.setPackageId(childNode.get("packageId").textValue());
         		if(childNode.get("project")!=null){
-        			packageNode.setPackageId(childNode.get("project").getTextValue());        			
+        			packageNode.setPackageId(childNode.get("project").textValue());        			
         		}
         		node=packageNode;
         		break;
@@ -116,19 +116,19 @@ public class FlowNodeJsonDeserializer extends JsonDeserializer<List<FlowNode>> {
         		node=new StartNode();
         		break;
         	}
-        	String name=childNode.get("name").getTextValue();
+        	String name=childNode.get("name").textValue();
         	node.setName(name);
         	JsonNode eventNode=childNode.get("eventBean");
         	if(eventNode!=null){
-        		node.setEventBean(eventNode.getTextValue());
+        		node.setEventBean(eventNode.textValue());
         	}
         	JsonNode connectionsNode=childNode.get("connections");
         	if(connectionsNode!=null){
         		List<Connection> connections=new ArrayList<Connection>();
-        		Iterator<JsonNode> iter=connectionsNode.getElements();
+        		Iterator<JsonNode> iter=connectionsNode.elements();
         		while(iter.hasNext()){
         			JsonNode connNode=iter.next();
-        			Connection conn=mapper.readValue(connNode,Connection.class);
+        			Connection conn=mapper.treeToValue(connNode,Connection.class);
         			connections.add(conn);
         		}
         		for(Connection conn:connections){
@@ -138,7 +138,7 @@ public class FlowNodeJsonDeserializer extends JsonDeserializer<List<FlowNode>> {
         	}
         	JsonNode knowledgePackageWrapperNode=childNode.get("knowledgePackageWrapper");
         	if(knowledgePackageWrapperNode!=null){
-        		KnowledgePackageWrapper wrapper=mapper.readValue(knowledgePackageWrapperNode, KnowledgePackageWrapper.class);
+        		KnowledgePackageWrapper wrapper=mapper.treeToValue(knowledgePackageWrapperNode, KnowledgePackageWrapper.class);
         		wrapper.buildDeserialize();
         		BindingNode bindingNode=(BindingNode)node;
         		bindingNode.setKnowledgePackageWrapper(wrapper);

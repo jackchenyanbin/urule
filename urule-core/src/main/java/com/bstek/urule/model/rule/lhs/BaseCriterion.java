@@ -15,7 +15,7 @@
  ******************************************************************************/
 package com.bstek.urule.model.rule.lhs;
 
-import org.codehaus.jackson.annotate.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  * @author Jacky.gao

@@ -15,29 +15,26 @@
  ******************************************************************************/
 package com.bstek.urule.console.servlet.frame;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.text.SimpleDateFormat;
+import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Part;
 
-import org.apache.commons.fileupload.FileItem;
-import org.apache.commons.fileupload.disk.DiskFileItemFactory;
-import org.apache.commons.fileupload.servlet.ServletFileUpload;
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.velocity.Template;
 import org.apache.velocity.VelocityContext;
 import org.dom4j.Document;
@@ -116,24 +113,19 @@ public class FrameServletHandler extends RenderPageServletHandler{
 	}
 	
 	public void importProject(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-		DiskFileItemFactory factory = new DiskFileItemFactory();
-		ServletContext servletContext = req.getSession().getServletContext();
-		File repository = (File) servletContext.getAttribute("javax.servlet.context.tempdir");
-		factory.setRepository(repository);
-		ServletFileUpload upload = new ServletFileUpload(factory);
+		Collection<Part> parts=req.getParts();
 		InputStream inputStream=null;
 		boolean overwriteProject=true;
-		List<FileItem> items = upload.parseRequest(req);
-		if(items.size()==0){
+		if(parts.size()==0){
 			throw new ServletException("Upload file is invalid.");
 		}
-		for(FileItem item:items){
-			String name=item.getFieldName();
+		for(Part part:parts){
+			String name=part.getName();
 			if(name.equals("overwriteProject")){
-				String overwriteProjectStr=new String(item.get());
+				String overwriteProjectStr=new String(part.getInputStream().readAllBytes(),"utf-8");
 				overwriteProject=Boolean.valueOf(overwriteProjectStr);
 			}else if(name.equals("file")){
-				inputStream=item.getInputStream();
+				inputStream=part.getInputStream();
 			}
 		}
 		repositoryService.importXml(inputStream,overwriteProject);

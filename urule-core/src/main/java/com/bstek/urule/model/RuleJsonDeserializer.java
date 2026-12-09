@@ -20,11 +20,11 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.codehaus.jackson.JsonNode;
-import org.codehaus.jackson.JsonParser;
-import org.codehaus.jackson.JsonProcessingException;
-import org.codehaus.jackson.ObjectCodec;
-import org.codehaus.jackson.map.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.ObjectCodec;
+import com.fasterxml.jackson.databind.DeserializationContext;
 
 import com.bstek.urule.model.rule.Rule;
 
@@ -37,7 +37,7 @@ public class RuleJsonDeserializer extends AbstractJsonDeserializer<List<Rule>>{
 	public List<Rule> deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException, JsonProcessingException {
 		ObjectCodec oc = jp.getCodec();
         JsonNode jsonNode = oc.readTree(jp);
-        Iterator<JsonNode> childrenNodesIter=jsonNode.getElements();
+        Iterator<JsonNode> childrenNodesIter=jsonNode.elements();
         List<Rule> rules=new ArrayList<Rule>();
         while(childrenNodesIter.hasNext()){
         	JsonNode childNode=childrenNodesIter.next();

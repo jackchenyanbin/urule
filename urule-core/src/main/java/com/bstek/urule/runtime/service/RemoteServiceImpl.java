@@ -25,7 +25,7 @@ import java.net.URL;
 import java.util.Map;
 import java.util.logging.Logger;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import com.bstek.urule.RuleException;
 import com.bstek.urule.Utils;

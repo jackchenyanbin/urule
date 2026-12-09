@@ -17,7 +17,7 @@ package com.bstek.urule.model.rete;
 
 import java.util.Map;
 
-import org.codehaus.jackson.annotate.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import com.bstek.urule.model.Node;
 import com.bstek.urule.runtime.rete.Path;

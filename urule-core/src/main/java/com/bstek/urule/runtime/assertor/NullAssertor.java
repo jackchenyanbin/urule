@@ -15,7 +15,7 @@
  ******************************************************************************/
 package com.bstek.urule.runtime.assertor;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import com.bstek.urule.model.library.Datatype;
 import com.bstek.urule.model.rule.Op;

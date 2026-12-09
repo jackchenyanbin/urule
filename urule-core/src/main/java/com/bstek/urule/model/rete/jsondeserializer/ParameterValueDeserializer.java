@@ -15,7 +15,7 @@
  ******************************************************************************/
 package com.bstek.urule.model.rete.jsondeserializer;
 
-import org.codehaus.jackson.JsonNode;
+import com.fasterxml.jackson.databind.JsonNode;
 
 import com.bstek.urule.model.rete.JsonUtils;
 import com.bstek.urule.model.rule.ParameterValue;

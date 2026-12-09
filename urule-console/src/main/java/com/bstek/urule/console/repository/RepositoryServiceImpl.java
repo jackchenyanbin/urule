@@ -33,7 +33,7 @@ import javax.jcr.lock.Lock;
 import javax.jcr.nodetype.NodeType;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.jackrabbit.value.BinaryImpl;
 import org.apache.jackrabbit.value.DateValue;
 import org.dom4j.Document;

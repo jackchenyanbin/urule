@@ -17,7 +17,7 @@ package com.bstek.urule.model.rule.lhs;
 
 import java.util.List;
 
-import org.codehaus.jackson.annotate.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import com.bstek.urule.RuleException;
 import com.bstek.urule.Utils;

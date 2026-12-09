@@ -30,16 +30,15 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Part;
 
 import org.apache.commons.beanutils.PropertyUtils;
-import org.apache.commons.fileupload.FileItem;
-import org.apache.commons.fileupload.disk.DiskFileItemFactory;
-import org.apache.commons.fileupload.servlet.ServletFileUpload;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.FillPatternType;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -52,7 +51,7 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.apache.velocity.Template;
 import org.apache.velocity.VelocityContext;
-import org.codehaus.jackson.map.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import com.bstek.urule.RuleException;
 import com.bstek.urule.Utils;
@@ -123,7 +122,7 @@ public class PackageServletHandler extends RenderPageServletHandler {
 		SXSSFWorkbook wb = new SXSSFWorkbook();
 		XSSFCellStyle style=(XSSFCellStyle)wb.createCellStyle();
 		Color c=new Color(147,208,15);
-		XSSFColor xssfColor=new XSSFColor(c);
+		XSSFColor xssfColor=new XSSFColor(c,null);
 		style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 		style.setFillForegroundColor(xssfColor);
 		for(VariableCategory vc:variableCategories){
@@ -152,18 +151,14 @@ public class PackageServletHandler extends RenderPageServletHandler {
 	}
 	
 	public void importExcelTemplate(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-		DiskFileItemFactory factory=new DiskFileItemFactory();
-		ServletFileUpload upload = new ServletFileUpload(factory);
-		List<FileItem> items = upload.parseRequest(req);
-		Iterator<FileItem> itr = items.iterator();
+		Collection<Part> parts=req.getParts();
 		List<Map<String,Object>> mapData=null;
-		while (itr.hasNext()) {
-			FileItem item = (FileItem) itr.next();
-			String name=item.getFieldName();
+		for(Part part:parts){
+			String name=part.getName();
 			if(!name.equals("file")){
 				continue;
 			}
-			InputStream stream=item.getInputStream();
+			InputStream stream=part.getInputStream();
 			mapData=parseExcel(stream);
 			httpSessionKnowledgeCache.put(req, IMPORT_EXCEL_DATA, mapData);
 			stream.close();
@@ -223,24 +218,24 @@ public class PackageServletHandler extends RenderPageServletHandler {
 					map.put(headerName, "");
 				}else{
 					String value="";
-					int cellType=cell.getCellType();
+					CellType cellType=cell.getCellType();
 					switch(cellType){
-					case Cell.CELL_TYPE_STRING:
+					case STRING:
 						value=cell.getStringCellValue();
 						break;
-					case Cell.CELL_TYPE_BLANK:
+					case BLANK:
 						value="";
 						break;
-					case Cell.CELL_TYPE_BOOLEAN:
+					case BOOLEAN:
 						value=String.valueOf(cell.getBooleanCellValue());
 						break;
-					case Cell.CELL_TYPE_NUMERIC:
+					case NUMERIC:
 						value=String.valueOf(cell.getNumericCellValue());
 						break;
-					case Cell.CELL_TYPE_ERROR:
+					case ERROR:
 						value="";
 						break;
-					case Cell.CELL_TYPE_FORMULA:
+					case FORMULA:
 						value=cell.getCellFormula();
 						break;
 					}

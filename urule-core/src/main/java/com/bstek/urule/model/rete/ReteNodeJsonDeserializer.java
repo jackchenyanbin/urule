@@ -20,11 +20,11 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.codehaus.jackson.JsonNode;
-import org.codehaus.jackson.JsonParser;
-import org.codehaus.jackson.JsonProcessingException;
-import org.codehaus.jackson.ObjectCodec;
-import org.codehaus.jackson.map.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.ObjectCodec;
+import com.fasterxml.jackson.databind.DeserializationContext;
 
 import com.bstek.urule.model.AbstractJsonDeserializer;
 import com.bstek.urule.model.library.Datatype;
@@ -62,25 +62,25 @@ public class ReteNodeJsonDeserializer extends AbstractJsonDeserializer<List<Rete
 		ObjectCodec oc = jsonParser.getCodec();
         JsonNode jsonNode = oc.readTree(jsonParser);
         List<ReteNode> reteNodes=new ArrayList<ReteNode>();
-        Iterator<JsonNode> childrenNodesIter=jsonNode.getElements();
+        Iterator<JsonNode> childrenNodesIter=jsonNode.elements();
         while(childrenNodesIter.hasNext()){
         	JsonNode childNode=childrenNodesIter.next();
-        	int id=childNode.get("id").getIntValue();
+        	int id=childNode.get("id").asInt();
         	JsonNode nodeTypeNode = childNode.get("nodeType");
         	if(nodeTypeNode==null){
         		continue;
         	}
-        	String nodeTypeText=nodeTypeNode.getTextValue();
+        	String nodeTypeText=nodeTypeNode.textValue();
         	NodeType nodeType=NodeType.valueOf(nodeTypeText);
         	ReteNode reteNode=NodeType.newReteNodeInstance(nodeType);
         	if(reteNode instanceof ObjectTypeNode){
         		ObjectTypeNode node=(ObjectTypeNode)reteNode;
-        		node.setObjectTypeClass(childNode.get("objectTypeClass").getTextValue());
+        		node.setObjectTypeClass(childNode.get("objectTypeClass").textValue());
         		node.setId(id);
         	}else if(reteNode instanceof AndNode){
         		AndNode node=(AndNode)reteNode;
         		node.setId(id);
-        		node.setToLineCount(childNode.get("toLineCount").getIntValue());
+        		node.setToLineCount(childNode.get("toLineCount").asInt());
         		node.setLines(parseLines(childNode));
         	}else if(reteNode instanceof OrNode){
         		OrNode node=(OrNode)reteNode;
@@ -118,8 +118,8 @@ public class ReteNodeJsonDeserializer extends AbstractJsonDeserializer<List<Rete
 		while(iter.hasNext()){
 			JsonNode jsonNode=iter.next();
 			Line line=new Line();
-			line.setFromNodeId(jsonNode.get("fromNodeId").getIntValue());
-			line.setToNodeId(jsonNode.get("toNodeId").getIntValue());
+			line.setFromNodeId(jsonNode.get("fromNodeId").asInt());
+			line.setToNodeId(jsonNode.get("toNodeId").asInt());
 			lines.add(line);
 		}
 		return lines;
@@ -127,8 +127,8 @@ public class ReteNodeJsonDeserializer extends AbstractJsonDeserializer<List<Rete
 	
 	private NamedCriteria parseNamedCriteria(JsonNode jsonNode){
 		NamedCriteria criteria=new NamedCriteria();
-		criteria.setReferenceName(jsonNode.get("referenceName").getTextValue());
-		criteria.setVariableCategory(jsonNode.get("variableCategory").getTextValue());
+		criteria.setReferenceName(jsonNode.get("referenceName").textValue());
+		criteria.setVariableCategory(jsonNode.get("variableCategory").textValue());
 		JsonNode unitNode=jsonNode.get("unit");
 		if(unitNode!=null){
 			CriteriaUnit unit = parseCriteriaUnit(unitNode);
@@ -145,7 +145,7 @@ public class ReteNodeJsonDeserializer extends AbstractJsonDeserializer<List<Rete
 		}
 		JsonNode junctionTypeNode=unitNode.get("junctionType");
 		if(junctionTypeNode!=null){
-			unit.setJunctionType(JunctionType.valueOf(junctionTypeNode.getTextValue()));
+			unit.setJunctionType(JunctionType.valueOf(junctionTypeNode.textValue()));
 		}
 		JsonNode nextUnitNodes=unitNode.get("nextUnits");
 		if(nextUnitNodes!=null){
@@ -163,7 +163,7 @@ public class ReteNodeJsonDeserializer extends AbstractJsonDeserializer<List<Rete
 	
 	private Criteria parseCriteria(JsonNode jsonNode){
 		Criteria criteria=new Criteria();
-		String opText=jsonNode.get("op").getTextValue();
+		String opText=jsonNode.get("op").textValue();
 		Op op=Op.valueOf(opText);
 		criteria.setOp(op);
 		JsonNode leftJsonNode=jsonNode.get("left");
@@ -265,7 +265,7 @@ public class ReteNodeJsonDeserializer extends AbstractJsonDeserializer<List<Rete
 	private MultiCondition parseMultiCondition(JsonNode multiConditionNode) {
 		MultiCondition condition=new MultiCondition();
 		condition.setType(JunctionType.valueOf(JsonUtils.getJsonValue(multiConditionNode, "type")));
-		Iterator<JsonNode> iter=multiConditionNode.get("conditions").getElements();
+		Iterator<JsonNode> iter=multiConditionNode.get("conditions").elements();
 		while(iter.hasNext()){
 			JsonNode propertyCriteriaNode=iter.next();
 			PropertyCriteria pc=new PropertyCriteria();
@@ -291,7 +291,7 @@ public class ReteNodeJsonDeserializer extends AbstractJsonDeserializer<List<Rete
 	private SimpleArithmeticValue parseSimpleArithmeticValue(JsonNode node){
 		JsonNode valueNode=node.get("value");
 		SimpleArithmeticValue value=new SimpleArithmeticValue();
-		value.setContent(valueNode.get("content").getTextValue());
+		value.setContent(valueNode.get("content").textValue());
 		value.setArithmetic(parseSimpleArithmetic(valueNode));
 		return value;
 	}

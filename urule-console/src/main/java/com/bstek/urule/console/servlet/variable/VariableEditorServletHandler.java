@@ -15,23 +15,20 @@
  ******************************************************************************/
 package com.bstek.urule.console.servlet.variable;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Part;
 
-import org.apache.commons.fileupload.FileItem;
-import org.apache.commons.fileupload.disk.DiskFileItemFactory;
-import org.apache.commons.fileupload.servlet.ServletFileUpload;
 import org.apache.commons.io.IOUtils;
 import org.apache.velocity.Template;
 import org.apache.velocity.VelocityContext;
@@ -69,18 +66,13 @@ public class VariableEditorServletHandler extends RenderPageServletHandler {
 	}
 	
 	public void importXml(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		DiskFileItemFactory factory = new DiskFileItemFactory();
-		ServletContext servletContext = req.getSession().getServletContext();
-		File repository = (File) servletContext.getAttribute("javax.servlet.context.tempdir");
-		factory.setRepository(repository);
-		ServletFileUpload upload = new ServletFileUpload(factory);
+		Collection<Part> parts=req.getParts();
 		InputStream inputStream=null;
 		try {
-			List<FileItem> items = upload.parseRequest(req);
-			if(items.size()!=1){
+			if(parts.size()!=1){
 				throw new ServletException("Upload xml file is invalid.");
 			}
-			FileItem item=items.get(0);
+			Part item=parts.iterator().next();
 			inputStream=item.getInputStream();
 			String xmlContent=IOUtils.toString(inputStream, "utf-8");
 			List<Variable> variables=new ArrayList<Variable>();
