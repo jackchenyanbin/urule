@@ -1,0 +1,4 @@
+# Spring Boot 自动配置清单（Boot 3.x 格式，取代已废弃的 spring.factories）。
+# 引入 urule-console 依赖后，URuleConsoleConfiguration 会被自动装配，
+# 使用方无需再写 @ImportResource 或 import 任何 XML。
+com.bstek.urule.console.config.URuleConsoleConfiguration

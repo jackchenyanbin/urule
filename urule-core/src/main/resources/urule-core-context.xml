@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
-	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
-		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
 	">
 	
-	<bean id="urule.props" class="com.bstek.urule.URulePropertyPlaceholderConfigurer" abstract="true"></bean>
-	
-	<bean id="urule.core.propertyPlaceholderConfigurer" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
-		<property name="ignoreUnresolvablePlaceholders" value="true"></property>
-		<property name="location">
-			<value>classpath:urule-core-context.properties</value>
-		</property>
-	</bean>
+	<!--
+	  原来这里有两个 legacy 占位符解析 bean：urule.props（abstract=true 且无任何 parent 引用，
+	  死配置）与 urule.core.propertyPlaceholderConfigurer（Spring 3 时代的
+	  PropertyPlaceholderConfigurer）。legacy 实现只看自己的 location 和 JVM system properties，
+	  读不到 Spring Boot 的 Environment，导致 application.properties 里的 urule.* 无法覆盖这里的默认值。
+	  改用 context:property-placeholder（即 PropertySourcesPlaceholderConfigurer）后，
+	  urule-core-context.properties 以最低优先级并入 Environment，
+	  application.properties、命令行、环境变量都可以覆盖它。
+	-->
+	<context:property-placeholder location="classpath:urule-core-context.properties" ignore-unresolvable="true"/>
 	
 	<bean id="urule.defaultHtmlFileDebugWriter" class="com.bstek.urule.debug.DefaultHtmlFileDebugWriter">
 		<property name="path" value="${urule.defaultHtmlFileDebugPath}"></property>
