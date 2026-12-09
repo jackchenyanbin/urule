@@ -2,45 +2,48 @@
   <modelVersion>4.0.0</modelVersion>
   <artifactId>urule-core</artifactId>
   <version>2.1.8-SNAPSHOT</version>
-  <properties>
-	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  </properties>  
+  <!--
+    本模块不再声明任何版本：依赖版本统一由 urule-parent 的 dependencyManagement 提供。
+    其中 antlr.version 同时驱动下方的 antlr4-runtime 依赖与 antlr4-maven-plugin，
+    二者必须同版本：生成的 Parser/Lexer 内嵌序列化 ATN，4.10+ 的 runtime 只接受
+    version 4 的 ATN，用旧工具生成的代码会抛
+    UnsupportedOperationException: Could not deserialize ATN with version 3。
+    注意：本模块自身的 version 保持字面量，需与 parent 的 urule.version 属性一致。
+  -->
   <dependencies>
 	<dependency>
 	    <groupId>org.antlr</groupId>
 	    <artifactId>antlr4-runtime</artifactId>
-	    <version>4.5</version>
 	</dependency>  
 	<dependency>
 		<groupId>org.slf4j</groupId>
 		<artifactId>slf4j-jdk14</artifactId>
-		<version>1.7.2</version>
 	</dependency>
 	<dependency>
-  		<groupId>javax.servlet</groupId>
-  		<artifactId>servlet-api</artifactId>
-  		<version>2.5</version>
+  		<groupId>jakarta.servlet</groupId>
+  		<artifactId>jakarta.servlet-api</artifactId>
   		<scope>provided</scope>
 	</dependency>
 	<dependency>
   		<groupId>org.springframework</groupId>
   		<artifactId>spring-web</artifactId>
-  		<version>4.3.11.RELEASE</version>
   	</dependency>  	
+  	<!-- 原 pom 未声明，spring-web 6 不再传递提供 spring-context -->
   	<dependency>
-  		<groupId>commons-lang</groupId>
-  		<artifactId>commons-lang</artifactId>
-  		<version>2.6</version>
+  		<groupId>org.springframework</groupId>
+  		<artifactId>spring-context</artifactId>
   	</dependency>
   	<dependency>
-  		<groupId>dom4j</groupId>
+  		<groupId>org.apache.commons</groupId>
+  		<artifactId>commons-lang3</artifactId>
+  	</dependency>
+  	<dependency>
+  		<groupId>org.dom4j</groupId>
   		<artifactId>dom4j</artifactId>
-  		<version>1.6.1</version>
   	</dependency>
 	<dependency>
 		<groupId>commons-beanutils</groupId>
 		<artifactId>commons-beanutils</artifactId>
-		<version>1.8.3</version>
 		<exclusions>
 			<exclusion>
 				<artifactId>commons-logging</artifactId>
@@ -49,20 +52,19 @@
 		</exclusions>
 	</dependency>
 	<dependency>
-		<groupId>org.codehaus.jackson</groupId>
-		<artifactId>jackson-mapper-asl</artifactId>
-		<version>1.9.11</version>
+		<groupId>com.fasterxml.jackson.core</groupId>
+		<artifactId>jackson-databind</artifactId>
 	</dependency>
 	<dependency>
 		<groupId>commons-io</groupId>
 		<artifactId>commons-io</artifactId>
-		<version>2.4</version>
 	</dependency>
   </dependencies>  
   <parent>
   	<groupId>com.bstek.urule</groupId>
   	<artifactId>urule-parent</artifactId>
   	<version>2.0.4</version>
+  	<relativePath>../urule-parent/pom.xml</relativePath>
   </parent>
   
 	<licenses>
@@ -90,4 +92,45 @@
 	</organization>	
 	<name>URule Core Project</name>
 	<url>https://github.com/youseries/urule/tree/master/urule-core</url>  
+
+	<build>
+		<plugins>
+			<!--
+			  原工程无此插件，.g4 到 Java 的生成只靠 Eclipse 的 antlr4ide 插件
+			  （urule-core/.settings/com.github.jknack.antlr4ide.Antlr4.prefs，
+			  其 antlr4.antlrToolPath 指向本机 C:\antlr4-4.5.3\antlr-4.5.3-complete.jar）。
+			  现按该 prefs 记录的参数迁移到 Maven 构建：
+			    antlr4.visitor=true  -> visitor
+			    antlr4.encoding=UTF-8 -> 由 project.build.sourceEncoding 保证
+			    outlet.directory=./src/main/java -> 改为 target 产出，生成码不再签入
+			  语法位于 src/main/antlr4/com/bstek/urule/dsl，插件据此推导包名为 com.bstek.urule.dsl。
+			  listener 未开启：生成码从未产出过 *Listener，手写代码也不依赖它。
+			-->
+			<plugin>
+				<groupId>org.antlr</groupId>
+				<artifactId>antlr4-maven-plugin</artifactId>
+				<version>${antlr.version}</version>
+				<configuration>
+					<visitor>true</visitor>
+					<listener>false</listener>
+					<!--
+					  RuleParser.g4 中的 "import RuleLexer;" 需要 antlr 工具能在同一目录找到
+					  RuleLexer.g4；插件默认只把 -lib 指向 libDirectory 根目录，这里补充包层级目录。
+					-->
+					<arguments>
+						<argument>-lib</argument>
+						<argument>${project.basedir}/src/main/antlr4/com/bstek/urule/dsl</argument>
+					</arguments>
+				</configuration>
+				<executions>
+					<execution>
+						<id>generate-antlr-dsl</id>
+						<goals>
+							<goal>antlr4</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
 </project>

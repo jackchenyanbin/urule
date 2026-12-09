@@ -5,6 +5,34 @@
   <version>2.0.4</version>
   <properties>
 	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	<!--
+	  所有版本号只在本 parent 声明一次，urule-core / urule-console 一律引用属性名。
+	  urule-springboot 的 parent 是 spring-boot-starter-parent（Maven 单继承限制），
+	  无法继承这里的属性，其第三方版本由 starter-parent 统一管理。
+	-->
+	<!-- JDK 级别：编译插件的 release 与源码兼容性都以此为准 -->
+	<java.version>17</java.version>
+	<!-- 内部模块版本，需与各模块自身 <version> 保持一致（模块自身版本必须是字面量，避免 Maven 表达式告警） -->
+	<urule.version>2.1.8-SNAPSHOT</urule.version>
+	<!-- ANTLR 工具与 runtime 必须同版本，详见 urule-core 中的说明 -->
+	<antlr.version>4.13.2</antlr.version>
+	<!-- 与 Spring Boot 3.5.16 所管理的 Spring Framework 版本保持一致 -->
+	<spring.version>6.2.19</spring.version>
+	<jackson.version>2.21.4</jackson.version>
+	<slf4j.version>2.0.17</slf4j.version>
+	<jakarta-servlet.version>6.0.0</jakarta-servlet.version>
+	<commons-lang3.version>3.17.0</commons-lang3.version>
+	<commons-io.version>2.18.0</commons-io.version>
+	<commons-beanutils.version>1.10.1</commons-beanutils.version>
+	<dom4j.version>2.1.4</dom4j.version>
+	<jackrabbit.version>2.21.11</jackrabbit.version>
+	<jcr.version>2.0</jcr.version>
+	<velocity.version>2.3</velocity.version>
+	<poi.version>5.4.1</poi.version>
+	<!-- 构建插件版本 -->
+	<maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
+	<maven-source-plugin.version>3.3.1</maven-source-plugin.version>
+	<maven-javadoc-plugin.version>3.6.3</maven-javadoc-plugin.version>
   </properties>
 	<licenses>
 		<license>
@@ -30,7 +58,135 @@
 		<url>http://www.bstek.com</url>
 	</organization>  
   <packaging>pom</packaging>
+  <modules>
+    <module>../urule-core</module>
+    <module>../urule-console</module>
+  </modules>
+  <dependencyManagement>
+	<dependencies>
+		<dependency>
+			<groupId>com.bstek.urule</groupId>
+			<artifactId>urule-core</artifactId>
+			<version>${urule.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.antlr</groupId>
+			<artifactId>antlr4-runtime</artifactId>
+			<version>${antlr.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-jdk14</artifactId>
+			<version>${slf4j.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
+			<version>${jakarta-servlet.version}</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-web</artifactId>
+			<version>${spring.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>${spring.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>${jackson.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<version>${commons-lang3.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>${commons-io.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>commons-beanutils</groupId>
+			<artifactId>commons-beanutils</artifactId>
+			<version>${commons-beanutils.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.dom4j</groupId>
+			<artifactId>dom4j</artifactId>
+			<version>${dom4j.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.jackrabbit</groupId>
+			<artifactId>jackrabbit-core</artifactId>
+			<version>${jackrabbit.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>javax.jcr</groupId>
+			<artifactId>jcr</artifactId>
+			<version>${jcr.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.velocity</groupId>
+			<artifactId>velocity-engine-core</artifactId>
+			<version>${velocity.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>${poi.version}</version>
+		</dependency>
+	</dependencies>
+  </dependencyManagement>
 	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>${maven-compiler-plugin.version}</version>
+					<configuration>
+						<release>${java.version}</release>
+						<encoding>utf-8</encoding>
+					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-source-plugin</artifactId>
+					<version>${maven-source-plugin.version}</version>
+					<executions>
+						<execution>
+							<id>attach-sources</id>
+							<goals>
+								<goal>jar-no-fork</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-javadoc-plugin</artifactId>
+					<version>${maven-javadoc-plugin.version}</version>
+					<configuration>
+						<encoding>utf-8</encoding>
+						<failOnError>false</failOnError>
+						<doclint>none</doclint>
+					</configuration>
+					<executions>
+						<execution>
+							<id>attach-javadocs</id>
+							<goals>
+								<goal>jar</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+			</plugins>
+		</pluginManagement>
 		<resources>
 			<resource>
 				<directory>src/main/resources</directory>
@@ -57,6 +213,8 @@
 					<include>**/*.woff</include>
 					<include>**/*.woff2</include>
 					<include>**/*.md</include>
+					<!-- Spring Boot 自动配置清单（META-INF/spring/*.imports），无扩展名约定，必须显式包含 -->
+					<include>**/*.imports</include>
 				</includes>
 			</resource>
 			<resource>
@@ -86,67 +244,19 @@
 			</resource>
 		</resources>
 		<plugins>
+			<!-- 版本与公共配置均在 pluginManagement 中声明 -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>2.4</version>
-				<configuration>
-					<source>1.7</source>
-					<target>1.7</target>
-					<encoding>utf-8</encoding>
-				</configuration>
 			</plugin>
 			<plugin>
-				<groupId>org.sonatype.plugins</groupId>
-				<artifactId>nexus-staging-maven-plugin</artifactId>
-				<version>1.6.7</version>
-				<extensions>true</extensions>
-				<configuration>
-					<serverId>ossrh</serverId>
-					<nexusUrl>https://oss.sonatype.org/</nexusUrl>
-					<autoReleaseAfterClose>true</autoReleaseAfterClose>
-				</configuration>
-			</plugin>
-			<plugin>
-		      <groupId>org.apache.maven.plugins</groupId>
-		      <artifactId>maven-source-plugin</artifactId>
-		      <version>2.2.1</version>
-		      <executions>
-		        <execution>
-		          <id>attach-sources</id>
-		          <goals>
-		            <goal>jar-no-fork</goal>
-		          </goals>
-		        </execution>
-		      </executions>
+			  <groupId>org.apache.maven.plugins</groupId>
+			  <artifactId>maven-source-plugin</artifactId>
 		    </plugin>
 		    <plugin>
-		      <groupId>org.apache.maven.plugins</groupId>
-		      <artifactId>maven-javadoc-plugin</artifactId>
-		      <version>2.9.1</version>
-		      <executions>
-		        <execution>
-		          <id>attach-javadocs</id>
-		          <goals>
-		            <goal>jar</goal>
-		          </goals>
-		        </execution>
-		      </executions>
+			      <groupId>org.apache.maven.plugins</groupId>
+			      <artifactId>maven-javadoc-plugin</artifactId>
 		    </plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-gpg-plugin</artifactId>
-				<version>1.5</version>
-				<executions>
-					<execution>
-						<id>sign-artifacts</id>
-						<phase>verify</phase>
-						<goals>
-							<goal>sign</goal>
-						</goals>
-					</execution>
-				</executions>
-			</plugin>		    			
 		</plugins>
 	</build>
 	<distributionManagement>

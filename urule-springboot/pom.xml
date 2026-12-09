@@ -7,8 +7,15 @@
 	<artifactId>urule-springboot</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<properties>
-		<java.version>1.8</java.version>
+		<java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!--
+		  本模块的 parent 是 spring-boot-starter-parent，Spring / Jackson / slf4j 等
+		  第三方版本已由其 dependencyManagement 统一接管，此处不再重复声明。
+		  urule.version 必须与 urule-parent/pom.xml 中的同名属性保持一致（受 Maven
+		  单继承限制，本模块无法继承 urule-parent 的属性）。
+		-->
+		<urule.version>2.1.8-SNAPSHOT</urule.version>
 	</properties>
 	<licenses>
 		<license>
@@ -36,36 +43,26 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.2.4.RELEASE</version>
+		<version>3.5.16</version>
+		<relativePath/>
 	</parent>
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
-			<exclusions>
-				<exclusion>
-					<artifactId>hibernate-validator</artifactId>
-					<groupId>org.hibernate.validator</groupId>
-				</exclusion>
-			</exclusions>
 		</dependency>
 		
+		<!-- 使用本仓库改造后的开源版 urule-console 替换原商业版 urule-console-pro -->
 		<dependency>
 			<groupId>com.bstek.urule</groupId>
-			<artifactId>urule-console-pro</artifactId>
-			<version>3.0.0</version>
+			<artifactId>urule-console</artifactId>
+			<version>${urule.version}</version>
 			<exclusions>
 				<exclusion>
 					<groupId>org.slf4j</groupId>
 					<artifactId>slf4j-jdk14</artifactId>
 				</exclusion>
 			</exclusions>
-		</dependency>
-		<dependency>
-			<groupId>javax.servlet</groupId>
-			<artifactId>servlet-api</artifactId>
-			<version>2.5</version>
-			<scope>provided</scope>
 		</dependency>
 	</dependencies>
 	<build>
