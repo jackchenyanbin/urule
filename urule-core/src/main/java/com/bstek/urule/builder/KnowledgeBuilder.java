@@ -26,6 +26,7 @@ import org.dom4j.Element;
 import com.bstek.urule.builder.resource.Resource;
 import com.bstek.urule.builder.resource.ResourceBuilder;
 import com.bstek.urule.builder.resource.ResourceType;
+import com.bstek.urule.builder.table.CrossDecisionTableRulesBuilder;
 import com.bstek.urule.builder.table.DecisionTableRulesBuilder;
 import com.bstek.urule.builder.table.ScriptDecisionTableRulesBuilder;
 import com.bstek.urule.dsl.DSLRuleSetBuilder;
@@ -40,6 +41,7 @@ import com.bstek.urule.model.rule.RuleSet;
 import com.bstek.urule.model.rule.lhs.Lhs;
 import com.bstek.urule.model.rule.loop.LoopRule;
 import com.bstek.urule.model.scorecard.runtime.ScoreRule;
+import com.bstek.urule.model.table.CrossDecisionTable;
 import com.bstek.urule.model.table.DecisionTable;
 import com.bstek.urule.model.table.ScriptDecisionTable;
 import com.bstek.urule.runtime.KnowledgePackageWrapper;
@@ -55,6 +57,7 @@ public class KnowledgeBuilder extends AbstractBuilder{
 	private RulesRebuilder rulesRebuilder;
 	private DecisionTreeRulesBuilder decisionTreeRulesBuilder;
 	private DecisionTableRulesBuilder decisionTableRulesBuilder;
+	private CrossDecisionTableRulesBuilder crossDecisionTableRulesBuilder;
 	private ScriptDecisionTableRulesBuilder scriptDecisionTableRulesBuilder;
 	private DSLRuleSetBuilder dslRuleSetBuilder;
 	public static final String BEAN_ID="urule.knowledgeBuilder";
@@ -104,6 +107,11 @@ public class KnowledgeBuilder extends AbstractBuilder{
 					DecisionTable table=(DecisionTable)object;
 					addToLibraryMap(libMap,table.getLibraries());
 					List<Rule> tableRules=decisionTableRulesBuilder.buildRules(table);
+					rules.addAll(tableRules);
+				}else if(type.equals(ResourceType.CrossDecisionTable)){
+					CrossDecisionTable table=(CrossDecisionTable)object;
+					addToLibraryMap(libMap,table.getLibraries());
+					List<Rule> tableRules=crossDecisionTableRulesBuilder.buildRules(table);
 					rules.addAll(tableRules);
 				}else if(type.equals(ResourceType.ScriptDecisionTable)){
 					ScriptDecisionTable table=(ScriptDecisionTable)object;
@@ -201,6 +209,9 @@ public class KnowledgeBuilder extends AbstractBuilder{
 	}
 	public void setDecisionTableRulesBuilder(DecisionTableRulesBuilder decisionTableRulesBuilder) {
 		this.decisionTableRulesBuilder = decisionTableRulesBuilder;
+	}
+	public void setCrossDecisionTableRulesBuilder(CrossDecisionTableRulesBuilder crossDecisionTableRulesBuilder) {
+		this.crossDecisionTableRulesBuilder = crossDecisionTableRulesBuilder;
 	}
 	public void setScriptDecisionTableRulesBuilder(ScriptDecisionTableRulesBuilder scriptDecisionTableRulesBuilder) {
 		this.scriptDecisionTableRulesBuilder = scriptDecisionTableRulesBuilder;

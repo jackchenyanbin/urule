@@ -26,6 +26,7 @@ import com.bstek.urule.console.servlet.console.ConsoleDebugWriter;
 import com.bstek.urule.console.servlet.console.ConsoleServletHandler;
 import com.bstek.urule.console.servlet.console.DebugMessageHolder;
 import com.bstek.urule.console.servlet.constant.ConstantServletHandler;
+import com.bstek.urule.console.servlet.crossdecisiontable.CrossDecisiontableEditorServletHandler;
 import com.bstek.urule.console.servlet.decisiontable.DecisiontableEditorServletHandler;
 import com.bstek.urule.console.servlet.decisiontree.DecisionTreeEditorServletHandler;
 import com.bstek.urule.console.servlet.diagram.ReteDiagramServletHandler;
@@ -336,5 +337,14 @@ public class URuleConsoleConfiguration {
 	@Bean(name = "urule.scriptDecisiontableEditorServletHandler")
 	public ScriptDecisiontableEditorServletHandler scriptDecisiontableEditorServletHandler() {
 		return new ScriptDecisiontableEditorServletHandler();
+	}
+
+	/**
+	 * 交叉决策表编辑器。URuleServlet 按类型发现 ServletHandler，注册成 bean 即可通过
+	 * /urule/crossdecisiontableeditor 访问。
+	 */
+	@Bean(name = "urule.crossDecisiontableEditorServletHandler")
+	public CrossDecisiontableEditorServletHandler crossDecisiontableEditorServletHandler() {
+		return new CrossDecisiontableEditorServletHandler();
 	}
 }

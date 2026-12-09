@@ -17,6 +17,7 @@ package com.bstek.urule.parse.table;
 
 import java.util.Collection;
 
+import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Element;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
@@ -39,7 +40,10 @@ public class CellParser implements Parser<Cell>,ApplicationContextAware {
 		Cell cell=new Cell();
 		cell.setRow(Integer.valueOf(element.attributeValue("row")));
 		cell.setCol(Integer.valueOf(element.attributeValue("col")));
-		cell.setRowspan(Integer.valueOf(element.attributeValue("rowspan")));
+		//设计器保存的文件总是带 rowspan，但手工编写的规则文件容易漏掉，缺省按不合并处理，
+		//避免 Integer.valueOf(null) 抛 NumberFormatException 让整个知识包构建失败
+		String rowspan=element.attributeValue("rowspan");
+		cell.setRowspan(StringUtils.isBlank(rowspan) ? 1 : Integer.valueOf(rowspan));
 		for(Object obj:element.elements()){
 			if(obj==null || !(obj instanceof Element)){
 				continue;

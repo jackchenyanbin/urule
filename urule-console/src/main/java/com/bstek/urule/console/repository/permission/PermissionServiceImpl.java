@@ -137,6 +137,14 @@ public class PermissionServiceImpl implements PermissionStore,PermissionService 
 			}else{
 				return config.isWriteDecisionTableFile();
 			}
+		//交叉决策表归在决策表分类下，沿用决策表的读写权限开关；
+		//这里不写 case 会让 switch 落空并返回 false，非管理员将完全看不到 cdt 文件
+		case CrossDecisionTable:
+			if(permissionType==0){
+				return config.isReadDecisionTableFile();
+			}else{
+				return config.isWriteDecisionTableFile();
+			}
 		case DecisionTree:
 			if(permissionType==0){
 				return config.isReadDecisionTreeFile();

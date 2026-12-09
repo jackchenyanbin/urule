@@ -317,7 +317,11 @@ public class RepositoryServiceImpl extends BaseRepositoryService implements Repo
 			fileTypes = new FileType[] { FileType.VariableLibrary,
 					FileType.ParameterLibrary, FileType.ConstantLibrary,
 					FileType.ActionLibrary, FileType.Ruleset,
-					FileType.RuleFlow, FileType.DecisionTable,
+					FileType.RuleFlow,
+					//CrossDecisionTable 必须排在 DecisionTable 之前，cdt.xml 同样以 dt.xml 结尾，
+					//下面的匹配是“第一个命中的扩展名获胜”
+					FileType.CrossDecisionTable,
+					FileType.DecisionTable,
 					FileType.DecisionTree, FileType.ScriptDecisionTable,
 					FileType.UL,FileType.Scorecard };			
 		}
@@ -368,7 +372,7 @@ public class RepositoryServiceImpl extends BaseRepositoryService implements Repo
 		
 		FileType[] libraryDecisionTypes = types;
 		if(types==null || types.length==0){
-			libraryDecisionTypes = new FileType[] { FileType.DecisionTable, FileType.ScriptDecisionTable };
+			libraryDecisionTypes = new FileType[] { FileType.CrossDecisionTable, FileType.DecisionTable, FileType.ScriptDecisionTable };
 		}
 		FileType[] libraryDecisionTreeTypes = types;
 		if(types==null || types.length==0){
@@ -437,7 +441,7 @@ public class RepositoryServiceImpl extends BaseRepositoryService implements Repo
 				}
 				
 				if(libType.equals(LibType.decisiontable)){
-					if(!fileType.equals(FileType.ScriptDecisionTable) && !fileType.equals(FileType.DecisionTable)) {
+					if(!fileType.equals(FileType.ScriptDecisionTable) && !fileType.equals(FileType.DecisionTable) && !fileType.equals(FileType.CrossDecisionTable)) {
 						continue;
 					}
 				}
@@ -478,6 +482,9 @@ public class RepositoryServiceImpl extends BaseRepositoryService implements Repo
 					file.setType(Type.constant);
 				} else if (name.toLowerCase().endsWith(FileType.Ruleset.toString())) {
 					file.setType(Type.rule);
+				} else if (name.toLowerCase().endsWith(FileType.CrossDecisionTable.toString())) {
+					//同样要先于 DecisionTable 判断，否则 cdt.xml 命中 endsWith("dt.xml") 被归为普通决策表
+					file.setType(Type.crossDecisionTable);
 				} else if (name.toLowerCase().endsWith(FileType.DecisionTable.toString())) {
 					file.setType(Type.decisionTable);
 				} else if (name.toLowerCase().endsWith(FileType.UL.toString())) {

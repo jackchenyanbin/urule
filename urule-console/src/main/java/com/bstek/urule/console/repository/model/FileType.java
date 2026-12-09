@@ -38,6 +38,15 @@ public enum FileType {
 		public String toString() {
 			return "dts.xml";
 		}
+	},CrossDecisionTable{
+		/**
+		 * 扩展名以 dt.xml 结尾，所有用 endsWith 判断类型的地方都要先判断交叉决策表，
+		 * 否则 cdt.xml 会被误认成普通决策表。
+		 */
+		@Override
+		public String toString() {
+			return "cdt.xml";
+		}
 	},ActionLibrary{
 		@Override
 		public String toString() {
@@ -92,6 +101,8 @@ public enum FileType {
 			return FileType.DecisionTable;
 		}else if(type.equals("dts.xml")){
 			return FileType.ScriptDecisionTable;
+		}else if(type.equals("cdt.xml")){
+			return FileType.CrossDecisionTable;
 		}else if(type.equals("al.xml")){
 			return FileType.ActionLibrary;
 		}else if(type.equals("vl.xml")){

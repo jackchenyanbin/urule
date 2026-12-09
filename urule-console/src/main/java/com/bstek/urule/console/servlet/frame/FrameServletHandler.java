@@ -201,6 +201,23 @@ public class FrameServletHandler extends RenderPageServletHandler{
 			content.append("<col num=\"1\" width=\"120\" type=\"Criteria\"/>");
 			content.append("<col num=\"2\" width=\"200\" type=\"Assignment\"/>");
 			content.append("</decision-table>");
+		}else if(fileType.equals(FileType.CrossDecisionTable)) {
+			//交叉决策表：第 0 列放行条件、第 0 行放列条件，其余单元格放赋值，
+			//初始文件给出 2x2 的空矩阵与三个维度变量占位，保证新建后可以直接打开编辑
+			content.append("<?xml version=\"1.0\" encoding=\"utf-8\"?>");
+			content.append("<cross-decision-table>");
+			content.append("<row-variable var-category=\"\" var=\"\"/>");
+			content.append("<column-variable var-category=\"\" var=\"\"/>");
+			content.append("<assign-variable var-category=\"\" var=\"\"/>");
+			content.append("<cell row=\"0\" col=\"0\" rowspan=\"1\"><joint type=\"and\"/></cell>");
+			content.append("<cell row=\"0\" col=\"1\" rowspan=\"1\"><joint type=\"and\"/></cell>");
+			content.append("<cell row=\"1\" col=\"0\" rowspan=\"1\"><joint type=\"and\"/></cell>");
+			content.append("<cell row=\"1\" col=\"1\" rowspan=\"1\"></cell>");
+			content.append("<row num=\"0\" height=\"40\"/>");
+			content.append("<row num=\"1\" height=\"40\"/>");
+			content.append("<col num=\"0\" width=\"120\"/>");
+			content.append("<col num=\"1\" width=\"120\"/>");
+			content.append("</cross-decision-table>");
 		}else if(fileType.equals(FileType.DecisionTree)){
 			content.append("<?xml version=\"1.0\" encoding=\"utf-8\"?>");
 			content.append("<decision-tree>");
@@ -251,6 +268,8 @@ public class FrameServletHandler extends RenderPageServletHandler{
 			newFileInfo.setType(Type.decisionTable);			
 		}else if(fileType.equals(FileType.ScriptDecisionTable)){
 			newFileInfo.setType(Type.scriptDecisionTable);			
+		}else if(fileType.equals(FileType.CrossDecisionTable)){
+			newFileInfo.setType(Type.crossDecisionTable);
 		}else if(fileType.equals(FileType.Ruleset)){
 			newFileInfo.setType(Type.rule);			
 		}else if(fileType.equals(FileType.UL)){
@@ -291,6 +310,9 @@ public class FrameServletHandler extends RenderPageServletHandler{
 			break;
 		case ScriptDecisionTable:
 			root="script-decision-table";
+			break;
+		case CrossDecisionTable:
+			root="cross-decision-table";
 			break;
 		case VariableLibrary:
 			root="variable-library";

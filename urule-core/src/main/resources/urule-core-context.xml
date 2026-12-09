@@ -26,6 +26,7 @@
 		<property name="scriptDecisionTableRulesBuilder" ref="urule.scriptDecisionTableRulesBuilder"></property>
 		<property name="resourceLibraryBuilder" ref="urule.resourceLibraryBuilder"></property>
 		<property name="decisionTableRulesBuilder" ref="urule.decisionTableRulesBuilder"></property>
+		<property name="crossDecisionTableRulesBuilder" ref="urule.crossDecisionTableRulesBuilder"></property>
 		<property name="dslRuleSetBuilder" ref="urule.dslRuleSetBuilder"></property>
 		<property name="decisionTreeRulesBuilder" ref="urule.decisionTreeRulesBuilder"></property>
 	</bean>
@@ -134,6 +135,14 @@
 		<property name="decisionTableDeserializer" ref="urule.decisionTableDeserializer"></property>
 	</bean>
 	
+	<!--
+	  交叉决策表。KnowledgeBuilder 通过 getBeansOfType(ResourceBuilder.class) 收集所有资源构建器，
+	  所以这个 bean 不需要显式注入给谁，容器里有就会被识别。
+	-->
+	<bean id="urule.crossDecisionTableResourceBuilder" class="com.bstek.urule.builder.resource.CrossDecisionTableResourceBuilder">
+		<property name="crossDecisionTableDeserializer" ref="urule.crossDecisionTableDeserializer"></property>
+	</bean>
+	
 	<bean id="urule.parameterLibraryResourceBuilder" class="com.bstek.urule.builder.resource.ParameterLibraryResourceBuilder">
 		<property name="parameterLibraryDeserializer" ref="urule.parameterLibraryDeserializer"></property>
 	</bean>
@@ -220,6 +229,16 @@
 	</bean>
 	<bean id="urule.decisionTableDeserializer" class="com.bstek.urule.parse.deserializer.DecisionTableDeserializer">
 		<property name="decisionTableParser" ref="urule.decisionTableParser"></property>
+	</bean>
+	<bean id="urule.crossDecisionTableRulesBuilder" class="com.bstek.urule.builder.table.CrossDecisionTableRulesBuilder">
+		<property name="cellContentBuilder" ref="urule.cellContentBuilder"></property>
+	</bean>
+	<bean id="urule.crossDecisionTableParser" class="com.bstek.urule.parse.table.CrossDecisionTableParser">
+		<property name="cellParser" ref="urule.cellParser"></property>
+		<property name="rulesRebuilder" ref="urule.rulesRebuilder"></property>
+	</bean>
+	<bean id="urule.crossDecisionTableDeserializer" class="com.bstek.urule.parse.deserializer.CrossDecisionTableDeserializer">
+		<property name="crossDecisionTableParser" ref="urule.crossDecisionTableParser"></property>
 	</bean>
 	<bean id="urule.parameterLibraryParser" class="com.bstek.urule.parse.ParameterLibraryParser">
 		<property name="variableParser" ref="urule.variableParser"></property>
