@@ -60,7 +60,7 @@ public abstract class BaseRepositoryService implements RepositoryReader,Applicat
 	public static final String RES_PACKGE_FILE="___res__package__file__";
 	public static final String CLIENT_CONFIG_FILE="___client_config__file__";
 	public static final String RESOURCE_SECURITY_CONFIG_FILE="___resource_security_config__file__";
-	protected final String DATA = "_data";
+	public static final String DATA = "_data";
 	protected final String DIR_TAG = "_dir";
 	protected final String FILE = "_file";
 	protected final String CRATE_USER = "_create_user";
@@ -244,7 +244,11 @@ public abstract class BaseRepositoryService implements RepositoryReader,Applicat
 		return path;
 	}
 
-	protected Node getRootNode() throws Exception{
+	/**
+	 * 本类只实现 RepositoryReader，getRootNode 由子类型 RepositoryService 对外暴露，
+	 * 重构等需要遍历整棵仓库树的功能通过该入口获取节点。
+	 */
+	public Node getRootNode() throws Exception{
 		return session.getRootNode();
 	}
 	

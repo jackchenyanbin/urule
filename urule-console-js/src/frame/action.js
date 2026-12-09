@@ -62,34 +62,68 @@ export function createNewFile(newFileName,fileType,parentNodeData){
     }
 };
 
-export function rename(path, newPath) {
+/**
+ * 重命名文件、目录。
+ * @param path 原完整路径
+ * @param newPath 新完整路径
+ * @param syncReferences 是否同步更新引用。为真时调用 /refactor/refactorFile，服务端会先改写项目内
+ *  所有引用了旧路径的文件（规则文件、知识包定义等）再移动节点；为假时保持原有 /frame/fileRename
+ *  行为，只移动节点，引用旧路径的文件会立刻失效。
+ */
+export function rename(path, newPath, syncReferences) {
     return function (dispatch) {
-        const url=window._server+'/frame/fileRename';
+        const requestData={path,newPath,classify:window._classify,projectName:window._projectName,types:window._types};
+        if(!syncReferences){
+            //原有逻辑：fileRename 的响应里带着重新查询后的整棵目录树，可以直接增量刷新
+            $.ajax({
+                url:window._server+'/frame/fileRename',
+                type:'POST',
+                data:requestData,
+                success:function (data) {
+                    const rootFile =data.repo.rootFile;
+                    buildData(rootFile,1);
+                    dispatch({data:rootFile,type:LOAD_END});
+                    event.eventEmitter.emit(event.HIDE_RENAME_DIALOG);
+                    componentEvent.eventEmitter.emit(componentEvent.HIDE_LOADING);
+                },
+                error:function (response) {
+                    handleError(response);
+                }
+            });
+            return;
+        }
+        //重构逻辑：refactorFile 只返回被改写的文件路径数组，没有目录树负载，
+        //因此刷新方式改为通过 loadData 重新执行一次 loadProjects
         $.ajax({
-            url,
+            url:window._server+'/refactor/refactorFile',
             type:'POST',
-            data:{path:path,newPath:newPath,classify:window._classify,projectName:window._projectName,types:window._types},
-            success:function (data) {
-                const rootFile =data.repo.rootFile;
-                buildData(rootFile,1);
-                dispatch({data:rootFile,type:LOAD_END});
+            data:requestData,
+            success:function () {
                 event.eventEmitter.emit(event.HIDE_RENAME_DIALOG);
-                componentEvent.eventEmitter.emit(componentEvent.HIDE_LOADING);
+                dispatch(loadData(window._classify,window._projectName,window._types));
             },
             error:function (response) {
-                if(response.status===401){
-                    bootbox.alert("权限不足，不能进行此操作.");
-                }else{
-                    if(response && response.responseText){
-                        bootbox.alert("<span style='color: red'>服务端错误："+response.responseText+"</span>");
-                    }else{
-                        bootbox.alert("<span style='color: red'>服务端出错</span>");
-                    }
-                }
+                componentEvent.eventEmitter.emit(componentEvent.HIDE_LOADING);
+                handleError(response);
             }
         });
     }
 };
+
+/**
+ * 统一的 ajax 失败提示，与文件内其他 action 的写法保持一致。
+ */
+function handleError(response){
+    if(response.status===401){
+        bootbox.alert("权限不足，不能进行此操作.");
+    }else{
+        if(response && response.responseText){
+            bootbox.alert("<span style='color: red'>服务端错误："+response.responseText+"</span>");
+        }else{
+            bootbox.alert("<span style='color: red'>服务端出错</span>");
+        }
+    }
+}
 
 export function createNewProject(newProjectName,parentNodeData) {
     return function (dispatch) {

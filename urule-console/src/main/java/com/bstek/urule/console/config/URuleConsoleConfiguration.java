@@ -34,6 +34,7 @@ import com.bstek.urule.console.servlet.frame.FrameServletHandler;
 import com.bstek.urule.console.servlet.knowledge.LoadKnowledgeServletHandler;
 import com.bstek.urule.console.servlet.parameter.ParameterServletHandler;
 import com.bstek.urule.console.servlet.permission.PermissionConfigServletHandler;
+import com.bstek.urule.console.servlet.refactor.RefactorServletHandler;
 import com.bstek.urule.console.servlet.respackage.HttpSessionKnowledgeCache;
 import com.bstek.urule.console.servlet.respackage.PackageServletHandler;
 import com.bstek.urule.console.servlet.ruleset.RuleSetServletEditorHandler;
@@ -275,6 +276,18 @@ public class URuleConsoleConfiguration {
 		CommonServletHandler handler = new CommonServletHandler();
 		handler.setRepositoryService(repositoryService);
 		handler.setBuiltInActionLibraryBuilder(builtInActionLibraryBuilder);
+		return handler;
+	}
+
+	/**
+	 * 重构入口（文件/项目名、变量常量参数名的引用同步更新）。
+	 * URuleServlet 按类型发现 ServletHandler，因此新增 handler 只需在此注册。
+	 */
+	@Bean(name = "urule.refactorServletHandler")
+	public RefactorServletHandler refactorServletHandler(
+			@Qualifier("urule.repositoryService") RepositoryService repositoryService) {
+		RefactorServletHandler handler = new RefactorServletHandler();
+		handler.setRepositoryService(repositoryService);
 		return handler;
 	}
 

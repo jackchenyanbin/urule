@@ -19,6 +19,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.List;
 
+import javax.jcr.Node;
+
 import com.bstek.urule.console.User;
 import com.bstek.urule.console.repository.model.FileType;
 import com.bstek.urule.console.repository.model.RepositoryFile;
@@ -31,6 +33,11 @@ import com.bstek.urule.console.servlet.permission.UserPermission;
  */
 public interface RepositoryService extends RepositoryReader{
 	public static final String BEAN_ID="urule.repositoryService";
+	/**
+	 * 返回 JCR 根节点，供需要在仓库树上做整体遍历的功能（如重构）使用。
+	 * 调用方不得缓存该节点，仓库重建后必须重新获取。
+	 */
+	Node getRootNode() throws Exception;
 	boolean fileExistCheck(String filePath) throws Exception;
 	RepositoryFile createProject(String projectName,User user,boolean classify) throws Exception;
 	void createDir(String path,User user) throws Exception;

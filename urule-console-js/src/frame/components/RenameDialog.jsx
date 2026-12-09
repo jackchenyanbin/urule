@@ -11,7 +11,9 @@ import CommonDialog from '../../components/dialog/component/CommonDialog.jsx';
 export default class RenameDialog extends Component{
     constructor(props){
         super(props);
-        this.state={name:'',fileName:''};
+        //syncReferences 默认勾选：重命名时打断引用（决策集找不到常量库、知识包找不到成员）
+        //是比多改写几个文件更严重的误操作，因此默认走重构路径
+        this.state={name:'',fileName:'',syncReferences:true};
     }
     componentDidMount(){
         event.eventEmitter.on(event.SHOW_RENAME_DIALOG,data=>{
@@ -74,16 +76,26 @@ export default class RenameDialog extends Component{
                 const newName=parentPath+'/'+this.state.fileName+this.state.extName;
                 componentEvent.eventEmitter.emit(componentEvent.SHOW_LOADING);
                 setTimeout(function () {
-                    dispatch(action.rename(fullPath,newName));
-                },100);
+                    dispatch(action.rename(fullPath,newName,this.state.syncReferences));
+                }.bind(this),100);
             }.bind(this)
         }];
         const body=(
-            <div className="form-group">
-                <label>名称</label>
-                <input type="text" className="form-control" name="newFileNameForRename" value={this.state.fileName} onChange={function(e) {
-                    this.setState({fileName:e.target.value});
-                }.bind(this)}></input>
+            <div>
+                <div className="form-group">
+                    <label>名称</label>
+                    <input type="text" className="form-control" name="newFileNameForRename" value={this.state.fileName} onChange={function(e) {
+                        this.setState({fileName:e.target.value});
+                    }.bind(this)}></input>
+                </div>
+                <div className="checkbox">
+                    <label>
+                        <input type="checkbox" checked={this.state.syncReferences} onChange={function(e) {
+                            this.setState({syncReferences:e.target.checked});
+                        }.bind(this)}></input>
+                        同步更新引用了该文件的其它文件
+                    </label>
+                </div>
             </div>
         );
         return (<CommonDialog body={body} buttons={buttons} title='重命名'/>);
