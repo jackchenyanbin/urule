@@ -93,6 +93,13 @@ Styles.frameStyle={
     getDecisionTableLibIconStyle:function () {
         return _getStyle("decisionTableLibIconStyle",{color:'rgb(31, 90, 163)'});
     },
+    //iconfont 里没有专门的交叉表图标，这里用列表图标与普通决策表区分
+    getCrossDecisionTableIcon:function () {
+        return _getStyle("crossDecisionTableIcon","rf rf-list");
+    },
+    getCrossDecisionTableIconStyle:function () {
+        return _getStyle("crossDecisionTableIconStyle",{color:'rgb(31, 90, 163)'});
+    },
     getDecisionTreeIcon:function () {
         return _getStyle("decisionTreeIcon","rf rf-tree");
     },

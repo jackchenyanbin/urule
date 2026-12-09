@@ -119,6 +119,12 @@ function buildData(data) {
             data._style=Styles.frameStyle.getDecisionTableIconStyle();
             data.editorPath="/decisiontableeditor";
             break;
+        case "crossDecisionTable":
+            //知识包、决策流等资源选择树也要能打开交叉决策表
+            data._icon=Styles.frameStyle.getCrossDecisionTableIcon();
+            data._style=Styles.frameStyle.getCrossDecisionTableIconStyle();
+            data.editorPath="/crossdecisiontableeditor";
+            break;
         case "scriptDecisionTable":
             data._icon=Styles.frameStyle.getScriptDecisionTableIcon();
             data._style=Styles.frameStyle.getScriptDecisionTableIconStyle();

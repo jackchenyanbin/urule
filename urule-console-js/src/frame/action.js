@@ -324,6 +324,10 @@ export function buildType(fileType) {
         case 'dt.xml':
             type='决策表';
             break;
+        case 'cdt.xml':
+            //不在此登记的话，新建对话框里选不到"交叉决策表"
+            type='交叉决策表';
+            break;
         case 'dts.xml':
             type='脚本式决策表';
             break;
@@ -507,6 +511,13 @@ function buildData(data,level) {
                     click:function () {
                         event.eventEmitter.emit(event.OPEN_CREATE_FILE_DIALOG,{fileType:'dt.xml',nodeData:data})
                     }
+                },
+                {
+                    name:'添加交叉决策表',
+                    icon:Styles.frameStyle.getCrossDecisionTableIcon(),
+                    click:function () {
+                        event.eventEmitter.emit(event.OPEN_CREATE_FILE_DIALOG,{fileType:'cdt.xml',nodeData:data})
+                    }
                 }
             ];
             /*
@@ -592,6 +603,12 @@ function buildData(data,level) {
             data._style=Styles.frameStyle.getDecisionTableIconStyle();
             data.contextMenu=buildFileContextMenu();
             data.editorPath="/decisiontableeditor";
+            break;
+        case "crossDecisionTable":
+            data._icon=Styles.frameStyle.getCrossDecisionTableIcon();
+            data._style=Styles.frameStyle.getCrossDecisionTableIconStyle();
+            data.contextMenu=buildFileContextMenu();
+            data.editorPath="/crossdecisiontableeditor";
             break;
         case "scriptDecisionTable":
             data._icon=Styles.frameStyle.getScriptDecisionTableIcon();
@@ -741,6 +758,13 @@ function buildFullContextMenu(isFolder,folderType){
                 icon:Styles.frameStyle.getDecisionTableIcon(),
                 click:function (data,dispatch) {
                     event.eventEmitter.emit(event.OPEN_CREATE_FILE_DIALOG,{fileType:'dt.xml',nodeData:data})
+                }
+            },
+            {
+                name:'添加交叉决策表',
+                icon:Styles.frameStyle.getCrossDecisionTableIcon(),
+                click:function (data,dispatch) {
+                    event.eventEmitter.emit(event.OPEN_CREATE_FILE_DIALOG,{fileType:'cdt.xml',nodeData:data})
                 }
             }
         ]);

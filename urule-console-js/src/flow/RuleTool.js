@@ -72,6 +72,8 @@ export default class RuleTool extends BaseTool{
                     editorPath+="/ruleseteditor";
                 }else if(extName==='dt.xml'){
                     editorPath+="/decisiontableeditor";
+                }else if(extName==='cdt.xml'){
+                    editorPath+="/crossdecisiontableeditor";
                 }else if(extName==='dtree.xml'){
                     editorPath+="/decisiontreeeditor";
                 }else if(extName==='ul'){

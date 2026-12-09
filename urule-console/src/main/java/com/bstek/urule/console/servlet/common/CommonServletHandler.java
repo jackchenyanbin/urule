@@ -52,6 +52,7 @@ import com.bstek.urule.model.library.action.ActionLibrary;
 import com.bstek.urule.model.library.action.SpringBean;
 import com.bstek.urule.parse.deserializer.ActionLibraryDeserializer;
 import com.bstek.urule.parse.deserializer.ConstantLibraryDeserializer;
+import com.bstek.urule.parse.deserializer.CrossDecisionTableDeserializer;
 import com.bstek.urule.parse.deserializer.DecisionTableDeserializer;
 import com.bstek.urule.parse.deserializer.DecisionTreeDeserializer;
 import com.bstek.urule.parse.deserializer.Deserializer;
@@ -116,6 +117,10 @@ public class CommonServletHandler extends RenderPageServletHandler{
 				}else if(file.endsWith(FileType.UL.toString())){
 					ref.setEditor("/uleditor");
 					ref.setType("脚本决策集");
+				}else if(file.endsWith(FileType.CrossDecisionTable.toString())){
+					//交叉决策表的扩展名(cdt.xml)以 dt.xml 结尾，必须排在 DecisionTable 之前判断
+					ref.setEditor("/crossdecisiontableeditor");
+					ref.setType("交叉决策表");
 				}else if(file.endsWith(FileType.DecisionTable.toString())){
 					ref.setEditor("/decisiontableeditor");
 					ref.setType("决策表");
@@ -209,7 +214,8 @@ public class CommonServletHandler extends RenderPageServletHandler{
 				types[i]=FileType.valueOf(fileTypes[i]);
 			}
 		}else{
-			types=new FileType[]{FileType.UL,FileType.Ruleset,FileType.RuleFlow,FileType.DecisionTable,FileType.ScriptDecisionTable,FileType.DecisionTree,FileType.Scorecard};
+			//CrossDecisionTable 需排在 DecisionTable 之前，仓库构建节点时是按顺序第一个 endsWith 命中的类型获胜
+			types=new FileType[]{FileType.UL,FileType.Ruleset,FileType.RuleFlow,FileType.CrossDecisionTable,FileType.DecisionTable,FileType.ScriptDecisionTable,FileType.DecisionTree,FileType.Scorecard};
 		}
 		try{
 			Repository repo=repositoryService.loadRepository(project,user,false,types,searchFileName);	
@@ -341,6 +347,7 @@ public class CommonServletHandler extends RenderPageServletHandler{
 		ScriptDecisionTableDeserializer scriptDecisionTableDeserializer=(ScriptDecisionTableDeserializer)applicationContext.getBean(ScriptDecisionTableDeserializer.BEAN_ID);
 		DecisionTreeDeserializer decisionTreeDeserializer=(DecisionTreeDeserializer)applicationContext.getBean(DecisionTreeDeserializer.BEAN_ID);
 		ScorecardDeserializer scorecardDeserializer=(ScorecardDeserializer)applicationContext.getBean(ScorecardDeserializer.BEAN_ID);
+		CrossDecisionTableDeserializer crossDecisionTableDeserializer=(CrossDecisionTableDeserializer)applicationContext.getBean(CrossDecisionTableDeserializer.BEAN_ID);
 
 		ParameterLibraryDeserializer parameterLibraryDeserializer=(ParameterLibraryDeserializer)applicationContext.getBean(ParameterLibraryDeserializer.BEAN_ID);
 		deserializers.add(actionLibraryDeserializer);
@@ -352,6 +359,8 @@ public class CommonServletHandler extends RenderPageServletHandler{
 		deserializers.add(decisionTreeDeserializer);
 		deserializers.add(parameterLibraryDeserializer);
 		deserializers.add(scorecardDeserializer);
+		//该列表是手工维护的，新增资源类型不在此注册的话，编辑器通过 /common/loadXml 打不开文件
+		deserializers.add(crossDecisionTableDeserializer);
 		
 		Collection<FunctionDescriptor> coll=applicationContext.getBeansOfType(FunctionDescriptor.class).values();
 		for(FunctionDescriptor fun:coll){
